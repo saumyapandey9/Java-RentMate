@@ -5,9 +5,9 @@ import org.springframework.stereotype.Component;
 import java.time.LocalDate;
 
 @Component
-class DemoData implements CommandLineRunner {
+public class DemoData implements CommandLineRunner {
     private final ItemRepository items; private final RentalRepository rentals;
-    DemoData(ItemRepository items,RentalRepository rentals){this.items=items;this.rentals=rentals;}
+    public DemoData(ItemRepository items,RentalRepository rentals){this.items=items;this.rentals=rentals;}
     public void run(String... args) {
         if(items.count()==0) {
             items.save(new RentalItem("Sony A7 III camera","Electronics","A full-frame favorite for shoots, trips, and everything in between.","Brooklyn, NY","Maya Chen","https://images.unsplash.com/photo-1516035069371-29a1b244cc32?auto=format&fit=crop&w=1000&q=85","Like new",42));
